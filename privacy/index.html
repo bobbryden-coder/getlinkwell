@@ -88,26 +88,11 @@
     justify-content: space-between;
   }
   footer a { color: inherit; }
-  footer a:hover { color: var(--ink); text-decoration: none; }
+  footer a:hover, footer button:hover { color: var(--ink); text-decoration: none; }
+  footer button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 </style>
-<!-- PostHog analytics -->
-<script>
-  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister identify alias set_config reset opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_distinct_id getFeatureFlag isFeatureEnabled onFeatureFlags reloadFeatureFlags group".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-  posthog.init('phc_wqnkrLGjU7tLDZTHvrCEJ8PpQQMSNtwtVA3nVVMKJofr', {
-    api_host: 'https://eu.i.posthog.com',
-    person_profiles: 'identified_only'
-  });
-  // Named events for the two conversion clicks (autocapture records them too)
-  document.addEventListener('click', function (ev) {
-    var a = ev.target.closest && ev.target.closest('a[href]');
-    if (!a) return;
-    if (a.href.indexOf('chromewebstore.google.com') !== -1) {
-      posthog.capture('add_to_chrome_clicked', { location: a.closest('header,nav') ? 'nav' : 'page' });
-    } else if (a.href.indexOf('portal.linkwellhq.com') !== -1) {
-      posthog.capture('sign_in_clicked');
-    }
-  });
-</script>
+<!-- Cookie choice and analytics: nothing is tracked until a visitor accepts (consent.js) -->
+<script src="/consent.js" defer></script>
 </head>
 <body>
 
@@ -133,7 +118,7 @@
     <li><strong>What you put into Linkwell:</strong> job postings and job specifications you upload, notes, shortlists, candidate statuses, and the outreach emails you write or edit.</li>
     <li><strong>Connected email account:</strong> if you choose to connect Gmail or Outlook, see "Gmail and Google user data" and "Outlook and Microsoft 365 data" below.</li>
     <li><strong>Usage analytics:</strong> product events such as signing in, running a search, or sending an email, used to improve Linkwell. These never include the text of your emails.</li>
-    <li><strong>Session recordings:</strong> we record how the Linkwell web app and this website are used (the pages opened, clicks, scrolling and the text shown on screen), so we can find problems and improve Linkwell. In the web app this includes your searches and the candidate profiles you view. Anything you type into a box is hidden, and so are candidates' email addresses and phone numbers, notes, the text of emails, messages and replies, and the contact history and notes in your CRM. These are hidden in your browser, before the recording is sent.</li>
+    <li><strong>Session recordings:</strong> we record how the Linkwell web app is used, and how this website is used if you accept cookies (the pages opened, clicks, scrolling and the text shown on screen), so we can find problems and improve Linkwell. In the web app this includes your searches and the candidate profiles you view. Anything you type into a box is hidden, and so are candidates' email addresses and phone numbers, notes, the text of emails, messages and replies, and the contact history and notes in your CRM. These are hidden in your browser, before the recording is sent.</li>
   </ul>
 
   <h2>Information about candidates</h2>
@@ -190,6 +175,13 @@
     <li><strong>Stripe:</strong> payments, if you subscribe.</li>
   </ul>
 
+  <h2 id="cookies">Cookies</h2>
+  <ul>
+    <li><strong>On this website:</strong> we ask first. If you choose "Accept", PostHog stores cookies and similar data in your browser, kept for up to a year, so we can count visits, see which pages and buttons are used, and record visits. If you then send us a demo request, your visit is linked to the name and email address you give. If you choose "Minimal only", none of this happens and we only store your choice, so we don't have to ask on every page.</li>
+    <li><strong>In the Linkwell web app:</strong> we store what is needed to keep you signed in and remember your settings. PostHog also stores an identifier, so we can see how Linkwell is used, as described above.</li>
+  </ul>
+  <p>You can change your choice for this website at any time with "Cookie settings" at the bottom of the page. We ask again after six months.</p>
+
   <h2>How long information is kept</h2>
   <ul>
     <li><strong>Your account and the jobs, candidates, notes and emails in it:</strong> until you delete them or close your account.</li>
@@ -213,7 +205,7 @@
 
 <footer>
   <span>&copy; 2026 Linkwell</span>
-  <span><a href="/">Back to site</a></span>
+  <span><button type="button" data-cookie-settings>Cookie settings</button> &nbsp; <a href="/">Back to site</a></span>
 </footer>
 
 </body>

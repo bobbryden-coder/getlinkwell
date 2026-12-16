@@ -391,7 +391,8 @@
     color: var(--ink-faint);
   }
   footer a { color: inherit; text-decoration: none; margin-left: 20px; }
-  footer a:hover { color: var(--ink); }
+  footer a:hover, footer button:hover { color: var(--ink); }
+  footer button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin-left: 20px; cursor: pointer; }
 
 
   .hero { padding: 56px 28px 12px; }
@@ -546,26 +547,8 @@
     .caret, .spinner { animation: none !important; }
   }
 </style>
-<!-- PostHog analytics -->
-<script>
-  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister identify alias set_config reset opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_distinct_id getFeatureFlag isFeatureEnabled onFeatureFlags reloadFeatureFlags group".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-  posthog.init('phc_wqnkrLGjU7tLDZTHvrCEJ8PpQQMSNtwtVA3nVVMKJofr', {
-    api_host: 'https://eu.i.posthog.com',
-    person_profiles: 'identified_only'
-  });
-  // Named events for the two conversion clicks (autocapture records them too)
-  document.addEventListener('click', function (ev) {
-    var a = ev.target.closest && ev.target.closest('a[href]');
-    if (!a) return;
-    if (a.href.indexOf('chromewebstore.google.com') !== -1) {
-      posthog.capture('add_to_chrome_clicked', { location: a.closest('header,nav') ? 'nav' : 'page' });
-    } else if (a.href.indexOf('portal.linkwellhq.com') !== -1) {
-      posthog.capture('sign_in_clicked');
-    } else if (a.hasAttribute('data-demo')) {
-      posthog.capture('request_demo_clicked');
-    }
-  });
-</script>
+<!-- Cookie choice and analytics: nothing is tracked until a visitor accepts (consent.js) -->
+<script src="/consent.js" defer></script>
 </head>
 <body>
 
@@ -844,6 +827,7 @@
   <span>
     <a href="#google-data">Google data</a>
     <a href="/privacy">Privacy</a>
+    <button type="button" data-cookie-settings>Cookie settings</button>
     <a href="mailto:bob@linkwellhq.com">Contact</a>
   </span>
 </footer>
