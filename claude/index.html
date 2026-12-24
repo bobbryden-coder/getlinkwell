@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>Linkwell for Claude: setup and help</title>
+<meta name="description" content="Connect Linkwell to Claude: find candidates, review them, set up outreach and update your CRM from a chat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #101114;
+    --ink-soft: #5c6370;
+    --ink-faint: #9aa1ad;
+    --line: #e8eaee;
+    --bg: #ffffff;
+    --bg-soft: #f7f8fa;
+    --accent: #5352e8;
+    --accent-soft: #eeeefc;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.65;
+  }
+  nav {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .logo { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 17px; letter-spacing: -0.01em; text-decoration: none; color: var(--ink); }
+  .logo-mark { height: 30px; width: auto; display: block; }
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px 28px 96px;
+  }
+  h1 {
+    font-size: clamp(30px, 5vw, 42px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 8px;
+  }
+  .updated { color: var(--ink-faint); font-size: 14px; margin-bottom: 40px; }
+  h2 {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 38px 0 12px;
+  }
+  p { color: #2c2f36; font-size: 15.5px; margin-bottom: 14px; }
+  ul { margin: 0 0 14px 20px; }
+  li { color: #2c2f36; font-size: 15.5px; margin-bottom: 7px; }
+  strong { font-weight: 600; color: var(--ink); }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .intro {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-bottom: 8px;
+  }
+  .intro p:last-child { margin-bottom: 0; }
+  .placeholder {
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-radius: 8px;
+    padding: 3px 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #b45309;
+  }
+  footer {
+    border-top: 1px solid var(--line);
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px 28px;
+    font-size: 13px;
+    color: var(--ink-faint);
+    display: flex;
+    justify-content: space-between;
+  }
+  footer a { color: inherit; }
+  footer a:hover, footer button:hover { color: var(--ink); text-decoration: none; }
+  footer button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  ol { margin: 0 0 14px 20px; }
+  code { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; font-size: 14px; overflow-wrap: anywhere; }
+</style>
+<!-- Cookie choice and analytics: nothing is tracked until a visitor accepts (consent.js) -->
+<script src="/consent.js" defer></script>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="/">
+    <img class="logo-mark" src="/mark.png" alt="">
+    Linkwell
+  </a>
+</nav>
+
+<main>
+  <h1>Linkwell for Claude</h1>
+  <p class="updated">Setup and help. Last updated: December 23, 2026</p>
+
+  <div class="intro">
+    <p>Connect Linkwell to Claude and do your sourcing from a chat: describe who you're looking for, review the people one at a time, and set up outreach to the ones you shortlist. Everything is saved to your Linkwell account.</p>
+  </div>
+
+  <h2>What you need</h2>
+  <ul>
+    <li>A Linkwell account with search switched on. To get one, email <a href="mailto:bob@linkwellhq.com">bob@linkwellhq.com</a>.</li>
+    <li>Claude, on the web, desktop or mobile.</li>
+  </ul>
+
+  <h2>Connect it</h2>
+  <ol>
+    <li>In Claude, add a custom connector.</li>
+    <li>Enter this address: <code>https://linkwell-mcp.vercel.app/mcp</code></li>
+    <li>Press Connect, sign in to Linkwell and press Allow.</li>
+  </ol>
+  <p>Claude can then see and change what is in your Linkwell account, and nobody else's. You can disconnect it in Claude at any time.</p>
+
+  <h2>Things to ask</h2>
+  <ul>
+    <li>"Find forward deployed engineers in London for the Acme role, 3 to 8 years, from AI startups."</li>
+    <li>"Show me who's waiting for review on the Acme role."</li>
+    <li>"Set up an email sequence for the shortlist."</li>
+    <li>"Give me the shortlist as a spreadsheet."</li>
+    <li>"Log that I messaged Sam on LinkedIn today."</li>
+  </ul>
+
+  <h2>Reviewing people</h2>
+  <p>People appear one at a time in a panel in the chat, best first, with why they fit. Shortlist or pass with the buttons, the arrow keys or a swipe. As you go, Linkwell finds more people like the ones you pick. To change direction, say what you want in the box under the person.</p>
+
+  <h2>What it can and can't do</h2>
+  <ul>
+    <li><strong>It never contacts a candidate by itself.</strong> Claude can draft a sequence. You launch it, with a button that shows who it goes to and from which inbox, and asks you twice.</li>
+    <li><strong>Searches use data credits</strong> from your Linkwell plan, usually 4 to 10 each. Finding more people while you review uses credits too. Reading lists and reviewing people is free.</li>
+    <li>It finds kinds of people, not a named person. To add someone you already know, give Claude their LinkedIn link.</li>
+    <li>LinkedIn messages are written for you to copy. You send them yourself.</li>
+  </ul>
+
+  <h2>If something goes wrong</h2>
+  <ul>
+    <li><strong>The panel doesn't appear:</strong> ask Claude to list the people in the chat instead, or open the role in <a href="https://portal.linkwellhq.com">Linkwell</a>.</li>
+    <li><strong>"Search isn't enabled for your account":</strong> email us and we'll switch it on.</li>
+    <li><strong>A search is still running:</strong> it carries on without you. Ask for the results in a minute or two.</li>
+  </ul>
+
+  <h2>Your data</h2>
+  <p>How Linkwell handles your information and candidates' information is in our <a href="/privacy/">privacy policy</a>.</p>
+
+  <h2>Contact</h2>
+  <p>Email <a href="mailto:bob@linkwellhq.com">bob@linkwellhq.com</a>.</p>
+</main>
+
+<footer>
+  <span>&copy; 2026 Linkwell</span>
+  <span><button type="button" data-cookie-settings>Cookie settings</button> &nbsp; <a href="/">Back to site</a></span>
+</footer>
+
+</body>
+</html>
